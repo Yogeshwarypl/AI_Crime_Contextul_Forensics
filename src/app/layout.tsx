@@ -3,7 +3,7 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: "ChatSentry",
+  title: "AI Powered Contextual Crime Forensic for WhatsApp Chats",
   description: "Forensic analysis of chat logs for criminal activity detection.",
 };
 

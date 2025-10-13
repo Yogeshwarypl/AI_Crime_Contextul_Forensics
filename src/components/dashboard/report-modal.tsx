@@ -56,7 +56,7 @@ export function ReportModal({
             </style>
           </head>
           <body>
-            <h1>ChatSentry Forensic Report</h1>
+            <h1>WhatsApp Forensic Report</h1>
             ${reportHtml}
           </body>
         </html>
