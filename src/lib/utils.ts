@@ -9,59 +9,64 @@ export function cn(...inputs: ClassValue[]) {
 export function parseChatLog(log: string): ChatMessage[] {
   const messages: ChatMessage[] = [];
   const lines = log.split('\n');
-  // Regex to match a line that starts a new message, e.g., [20/05/2024, 14:30:01]
-  const messageStartRegex = /\[(\d{1,2}\/\d{1,2}\/\d{2,4}, \d{1,2}:\d{1,2}:\d{1,2})\]/;
+  // Regex to match a line that starts a new message, e.g., [20/05/2024, 14:30:01] or 5/20/24, 14:30 -
+  const messageStartRegex = /^(?:\[?(\d{1,2}\/\d{1,2}\/\d{2,4}, \d{1,2}:\d{1,2}:\d{1,2}(?: [AP]M)?)|(\d{1,2}\/\d{1,2}\/\d{2,4}, \d{1,2}:\d{1,2}) - )/;
 
   let currentMessage: ChatMessage | null = null;
   let messageIdCounter = 0;
 
   for (const line of lines) {
-    const match = line.match(messageStartRegex);
-    if (match) {
-      // If a new message starts, push the previous one (if exists)
-      if (currentMessage) {
-        messages.push(currentMessage);
+      const match = line.match(messageStartRegex);
+      if (match) {
+          if (currentMessage) {
+              messages.push({...currentMessage, message: currentMessage.message.trim()});
+          }
+
+          const fullLine = line.split(']');
+          const contentPart = (fullLine.length > 1 ? fullLine.slice(1).join(']') : fullLine[0].split(' - ')[1] || '').trim();
+          const userMessageParts = contentPart.split(': ');
+          const user = userMessageParts.length > 1 ? userMessageParts[0] : 'System';
+          const message = userMessageParts.length > 1 ? userMessageParts.slice(1).join(': ') : contentPart;
+
+          const timestampStr = match[1] || match[2];
+          
+          let timestamp: Date;
+          try {
+            // Attempt to parse various date formats
+            timestamp = new Date(timestampStr.replace(/,/, ''));
+            if (isNaN(timestamp.getTime())) {
+               // Handle DD/MM/YYYY format if primary parsing fails
+               const parts = timestampStr.match(/(\d+)\/(\d+)\/(\d+)/);
+               if (parts) {
+                    const year = parseInt(parts[3]) < 100 ? 2000 + parseInt(parts[3]) : parseInt(parts[3]);
+                    timestamp = new Date(year, parseInt(parts[2]) - 1, parseInt(parts[1]));
+               } else {
+                   throw new Error("Invalid date format");
+               }
+            }
+          } catch(e) {
+            console.error("Could not parse date:", timestampStr);
+            timestamp = new Date(); // Fallback
+          }
+
+
+          if (user && message) {
+              currentMessage = {
+                  id: messageIdCounter++,
+                  timestamp,
+                  user,
+                  message: message.trim(),
+              };
+          } else {
+            currentMessage = null;
+          }
+      } else if (currentMessage) {
+          currentMessage.message += '\n' + line;
       }
-
-      const parts = line.split('] ');
-      const timestampStr = parts[0].substring(1);
-      const rest = parts.slice(1).join('] ');
-      const userMessageParts = rest.split(': ');
-      const user = userMessageParts[0];
-      const message = userMessageParts.slice(1).join(': ');
-      
-      // Basic date parsing - might need adjustment for different locales
-      const dateParts = timestampStr.split(', ')[0].split('/');
-      const timeParts = timestampStr.split(', ')[1].split(':');
-      const day = parseInt(dateParts[0], 10);
-      const month = parseInt(dateParts[1], 10) - 1; // JS months are 0-indexed
-      const year = parseInt(dateParts[2], 10);
-      const hours = parseInt(timeParts[0], 10);
-      const minutes = parseInt(timeParts[1], 10);
-      const seconds = parseInt(timeParts[2], 10);
-
-      // Handle 2-digit years
-      const fullYear = year < 100 ? 2000 + year : year;
-
-      const timestamp = new Date(fullYear, month, day, hours, minutes, seconds);
-
-      if (user && message) {
-        currentMessage = {
-          id: messageIdCounter++,
-          timestamp,
-          user,
-          message: message.trim(),
-        };
-      }
-    } else if (currentMessage) {
-      // This is a continuation of the previous message
-      currentMessage.message += '\n' + line.trim();
-    }
   }
 
-  // Push the last message
   if (currentMessage) {
-    messages.push(currentMessage);
+      messages.push({...currentMessage, message: currentMessage.message.trim()});
   }
 
   return messages;
