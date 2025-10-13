@@ -3,7 +3,7 @@
 import { useRef, useState, type ChangeEvent, type DragEvent } from "react";
 import { UploadCloud, FileText, Loader2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 
 interface FileUploaderProps {
@@ -66,6 +66,9 @@ export function FileUploader({ onProcess, isLoading }: FileUploaderProps) {
           <CardTitle className="text-center text-2xl">
             Upload Chat Log
           </CardTitle>
+          <CardDescription className="text-center">
+            Please upload a WhatsApp chat log exported as a .txt file.
+          </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           <div
