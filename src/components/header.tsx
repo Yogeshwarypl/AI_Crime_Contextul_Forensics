@@ -1,4 +1,4 @@
-import { ShieldCheck } from "lucide-react";
+import { ShieldCheck, LogIn } from "lucide-react";
 import Link from "next/link";
 import { Button } from "./ui/button";
 
@@ -13,11 +13,23 @@ export function Header() {
               WhatsApp Forensic
             </span>
           </Link>
+          <nav className="hidden items-center space-x-6 text-sm font-medium md:flex">
+            <Link
+              className="transition-colors hover:text-foreground/80 text-foreground/60"
+              href="/"
+            >
+              Home
+            </Link>
+          </nav>
         </div>
         <div className="flex items-center gap-2">
             <Link href="/investigator">
                 <Button variant="outline">Start Analysis</Button>
             </Link>
+            <Button>
+                <LogIn className="mr-2 h-4 w-4" />
+                Login
+            </Button>
         </div>
       </div>
     </header>
