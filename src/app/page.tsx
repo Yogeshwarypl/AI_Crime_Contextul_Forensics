@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ShieldCheck, Search, FileText } from "lucide-react";
+import { ShieldCheck, Search, FileText, UserCog, UserSearch, BarChart4 } from "lucide-react";
 import { Header } from "@/components/header";
 
 export default function LandingPage() {
@@ -18,11 +18,61 @@ export default function LandingPage() {
             <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
               AI-powered forensic analysis to detect criminal activity, threats, and fraud in your chat logs.
             </p>
-            <Link href="/analyze">
+            <Link href="/investigator">
               <Button size="lg">
                 Start Analysis
               </Button>
             </Link>
+          </div>
+        </section>
+        
+        {/* Roles Section */}
+        <section id="roles" className="py-20 md:py-24">
+          <div className="container mx-auto px-4 md:px-6">
+            <h2 className="text-3xl font-bold text-center mb-12">
+              Choose Your Role
+            </h2>
+            <div className="grid md:grid-cols-3 gap-8">
+              <Link href="/admin">
+                <Card className="hover:border-primary transition-colors">
+                  <CardHeader className="flex flex-col items-center text-center">
+                    <div className="p-4 bg-primary/10 rounded-full mb-4">
+                      <UserCog className="h-8 w-8 text-primary" />
+                    </div>
+                    <CardTitle>Admin</CardTitle>
+                  </CardHeader>
+                  <CardContent className="text-center text-muted-foreground">
+                    Manage users, system settings, and oversee all forensic activities. Access comprehensive dashboards and reports.
+                  </CardContent>
+                </Card>
+              </Link>
+              <Link href="/investigator">
+                <Card className="hover:border-primary transition-colors">
+                  <CardHeader className="flex flex-col items-center text-center">
+                    <div className="p-4 bg-primary/10 rounded-full mb-4">
+                      <UserSearch className="h-8 w-8 text-primary" />
+                    </div>
+                    <CardTitle>Investigator</CardTitle>
+                  </CardHeader>
+                  <CardContent className="text-center text-muted-foreground">
+                    Upload and analyze chat logs, review flagged messages, and generate detailed forensic reports for cases.
+                  </CardContent>
+                </Card>
+              </Link>
+              <Link href="/analyst">
+                <Card className="hover:border-primary transition-colors">
+                  <CardHeader className="flex flex-col items-center text-center">
+                    <div className="p-4 bg-primary/10 rounded-full mb-4">
+                      <BarChart4 className="h-8 w-8 text-primary" />
+                    </div>
+                    <CardTitle>Analyst</CardTitle>
+                  </CardHeader>
+                  <CardContent className="text-center text-muted-foreground">
+                    View high-level statistics, trends, and patterns from the analyzed data to derive strategic insights.
+                  </CardContent>
+                </Card>
+              </Link>
+            </div>
           </div>
         </section>
 

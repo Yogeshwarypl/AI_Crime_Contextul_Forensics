@@ -15,7 +15,7 @@ export function Header() {
           </Link>
         </div>
         <div className="flex items-center gap-2">
-            <Link href="/analyze">
+            <Link href="/investigator">
                 <Button variant="outline">Start Analysis</Button>
             </Link>
         </div>
