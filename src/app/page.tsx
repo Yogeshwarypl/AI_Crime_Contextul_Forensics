@@ -33,8 +33,8 @@ export default function LandingPage() {
               Choose Your Role
             </h2>
             <div className="grid md:grid-cols-3 gap-8">
-              <Link href="/admin">
-                <Card className="hover:border-primary transition-colors">
+              <Link href="/admin" className="flex flex-col">
+                <Card className="flex-1 flex flex-col hover:border-primary transition-colors">
                   <CardHeader className="flex flex-col items-center text-center">
                     <div className="p-4 bg-primary/10 rounded-full mb-4">
                       <UserCog className="h-8 w-8 text-primary" />
@@ -46,8 +46,8 @@ export default function LandingPage() {
                   </CardContent>
                 </Card>
               </Link>
-              <Link href="/investigator">
-                <Card className="hover:border-primary transition-colors">
+              <Link href="/investigator" className="flex flex-col">
+                <Card className="flex-1 flex flex-col hover:border-primary transition-colors">
                   <CardHeader className="flex flex-col items-center text-center">
                     <div className="p-4 bg-primary/10 rounded-full mb-4">
                       <UserSearch className="h-8 w-8 text-primary" />
@@ -59,8 +59,8 @@ export default function LandingPage() {
                   </CardContent>
                 </Card>
               </Link>
-              <Link href="/analyst">
-                <Card className="hover:border-primary transition-colors">
+              <Link href="/analyst" className="flex flex-col">
+                <Card className="flex-1 flex flex-col hover:border-primary transition-colors">
                   <CardHeader className="flex flex-col items-center text-center">
                     <div className="p-4 bg-primary/10 rounded-full mb-4">
                       <BarChart4 className="h-8 w-8 text-primary" />
