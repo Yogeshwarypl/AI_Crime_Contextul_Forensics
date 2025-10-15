@@ -67,8 +67,8 @@ export function FileUploader({ onProcess, isLoading }: FileUploaderProps) {
           Upload Chat Log
         </CardTitle>
         <CardDescription className="text-center">
-          Please upload a WhatsApp chat log exported as a .txt file. 
-          This analysis uses the Gemini 2.5 Flash model.
+          Please upload a WhatsApp chat log exported as a .txt file. This
+          analysis uses the <strong>Gemini LLM</strong>.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
