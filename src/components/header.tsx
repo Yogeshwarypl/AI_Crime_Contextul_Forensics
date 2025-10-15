@@ -23,8 +23,8 @@ export function Header() {
           </nav>
         </div>
         <div className="flex items-center gap-2">
-            <Link href="/investigator">
-                <Button variant="outline">Start Analysis</Button>
+            <Link href="/#roles">
+                <Button variant="outline">Start Investigation</Button>
             </Link>
             <Button>
                 <LogIn className="mr-2 h-4 w-4" />
