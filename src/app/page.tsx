@@ -18,9 +18,9 @@ export default function LandingPage() {
             <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
               AI-powered forensic analysis to detect criminal activity, threats, and fraud in your chat logs.
             </p>
-            <Link href="/investigator">
+            <Link href="/#roles">
               <Button size="lg">
-                Start Analysis
+                Start Investigation
               </Button>
             </Link>
           </div>
