@@ -69,11 +69,9 @@ export function FileUploader({ onProcess, isLoading, modelName, description }: F
           Upload Chat Log
         </CardTitle>
         <CardDescription className="text-center">
-          <div>
-            Please upload a WhatsApp chat log exported as a .txt file. This
-            analysis uses the <strong>{modelName}</strong> model.
-            {description && <div className="text-xs mt-1">{description}</div>}
-          </div>
+          Please upload a WhatsApp chat log exported as a .txt file. This
+          analysis uses the <strong>{modelName}</strong> model.
+          {description && <div className="text-xs mt-1">{description}</div>}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
