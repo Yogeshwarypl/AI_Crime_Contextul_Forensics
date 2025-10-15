@@ -10,9 +10,11 @@ import { Input } from "@/components/ui/input";
 interface FileUploaderProps {
   onProcess: (fileContent: string) => void;
   isLoading: boolean;
+  modelName: string;
+  description?: string;
 }
 
-export function FileUploader({ onProcess, isLoading }: FileUploaderProps) {
+export function FileUploader({ onProcess, isLoading, modelName, description }: FileUploaderProps) {
   const [file, setFile] = useState<File | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -68,7 +70,8 @@ export function FileUploader({ onProcess, isLoading }: FileUploaderProps) {
         </CardTitle>
         <CardDescription className="text-center">
           Please upload a WhatsApp chat log exported as a .txt file. This
-          analysis uses the <strong>Gemini 2.5 Flash</strong> model.
+          analysis uses the <strong>{modelName}</strong> model.
+          {description && <div className="text-xs mt-1">{description}</div>}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
