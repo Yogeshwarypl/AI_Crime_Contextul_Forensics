@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -7,6 +8,9 @@ import { Dashboard } from "@/components/dashboard";
 import { processChatLog } from "@/app/actions";
 import { parseChatLog } from "@/lib/utils";
 import type { AnalysisResult, ChatMessage, FlaggedMessage } from "@/lib/types";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Construction } from "lucide-react";
 
 // Mock categories as the AI model doesn't provide them.
 const categories: FlaggedMessage["category"][] = [
@@ -94,7 +98,33 @@ export default function AnalystPage() {
       {analysisResult ? (
         <Dashboard analysisResult={analysisResult} onReset={handleReset} />
       ) : (
-        <FileUploader onProcess={handleFileProcess} isLoading={isLoading} />
+        <div className="container mx-auto max-w-4xl py-12 px-4 md:px-6">
+        <Tabs defaultValue="llm">
+          <TabsList className="grid w-full grid-cols-2">
+            <TabsTrigger value="llm">Analysis with LLMs</TabsTrigger>
+            <TabsTrigger value="bert">Analysis with NLP (BERT)</TabsTrigger>
+          </TabsList>
+          <TabsContent value="llm">
+            <FileUploader onProcess={handleFileProcess} isLoading={isLoading} />
+          </TabsContent>
+          <TabsContent value="bert">
+            <Card>
+              <CardHeader>
+                <CardTitle>Analysis with NLP (BERT)</CardTitle>
+                <CardDescription>
+                  This feature is currently under development.
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="flex flex-col items-center justify-center space-y-4 p-12">
+                <Construction className="h-12 w-12 text-muted-foreground" />
+                <p className="text-muted-foreground">
+                  The NLP analysis model using BERT is not yet available.
+                </p>
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
+      </div>
       )}
     </div>
   );

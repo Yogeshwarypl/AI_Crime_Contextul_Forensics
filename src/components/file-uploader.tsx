@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useRef, useState, type ChangeEvent, type DragEvent } from "react";
@@ -60,79 +61,78 @@ export function FileUploader({ onProcess, isLoading }: FileUploaderProps) {
   };
 
   return (
-    <div className="container mx-auto max-w-3xl py-12 px-4 md:px-6">
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-center text-2xl">
-            Upload Chat Log
-          </CardTitle>
-          <CardDescription className="text-center">
-            Please upload a WhatsApp chat log exported as a .txt file.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <div
-            className={`flex flex-col items-center justify-center space-y-4 rounded-lg border-2 border-dashed p-12 text-center transition-colors ${
-              isDragging ? "border-primary bg-accent" : "border-border"
-            }`}
-            onDragEnter={handleDragEnter}
-            onDragLeave={handleDragLeave}
-            onDragOver={handleDragOver}
-            onDrop={handleDrop}
-          >
-            {isLoading ? (
-              <>
-                <Loader2 className="h-12 w-12 animate-spin text-primary" />
-                <p className="text-muted-foreground">
-                  Analyzing chat log...
-                </p>
-              </>
-            ) : file ? (
-              <div className="flex flex-col items-center space-y-4">
-                <FileText className="h-12 w-12 text-primary" />
-                <div className="flex items-center gap-2">
-                  <p className="font-medium">{file.name}</p>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-6 w-6 rounded-full"
-                    onClick={() => setFile(null)}
-                  >
-                    <X className="h-4 w-4" />
-                  </Button>
-                </div>
-              </div>
-            ) : (
-              <>
-                <UploadCloud className="h-12 w-12 text-muted-foreground" />
-                <p className="text-muted-foreground">
-                  Drag and drop a .txt file here, or click to select
-                </p>
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-center text-2xl">
+          Upload Chat Log
+        </CardTitle>
+        <CardDescription className="text-center">
+          Please upload a WhatsApp chat log exported as a .txt file. 
+          This analysis uses the Gemini 2.5 Flash model.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-6">
+        <div
+          className={`flex flex-col items-center justify-center space-y-4 rounded-lg border-2 border-dashed p-12 text-center transition-colors ${
+            isDragging ? "border-primary bg-accent" : "border-border"
+          }`}
+          onDragEnter={handleDragEnter}
+          onDragLeave={handleDragLeave}
+          onDragOver={handleDragOver}
+          onDrop={handleDrop}
+        >
+          {isLoading ? (
+            <>
+              <Loader2 className="h-12 w-12 animate-spin text-primary" />
+              <p className="text-muted-foreground">
+                Analyzing chat log...
+              </p>
+            </>
+          ) : file ? (
+            <div className="flex flex-col items-center space-y-4">
+              <FileText className="h-12 w-12 text-primary" />
+              <div className="flex items-center gap-2">
+                <p className="font-medium">{file.name}</p>
                 <Button
-                  variant="outline"
-                  onClick={() => inputRef.current?.click()}
+                  variant="ghost"
+                  size="icon"
+                  className="h-6 w-6 rounded-full"
+                  onClick={() => setFile(null)}
                 >
-                  Select File
+                  <X className="h-4 w-4" />
                 </Button>
-                <Input
-                  ref={inputRef}
-                  type="file"
-                  className="hidden"
-                  onChange={handleFileChange}
-                  accept=".txt"
-                />
-              </>
-            )}
-          </div>
-          <Button
-            className="w-full"
-            onClick={handleProcessFile}
-            disabled={!file || isLoading}
-          >
-            {isLoading ? "Analyzing..." : "Analyze Chat"}
-          </Button>
-        </CardContent>
-      </Card>
-    </div>
+              </div>
+            </div>
+          ) : (
+            <>
+              <UploadCloud className="h-12 w-12 text-muted-foreground" />
+              <p className="text-muted-foreground">
+                Drag and drop a .txt file here, or click to select
+              </p>
+              <Button
+                variant="outline"
+                onClick={() => inputRef.current?.click()}
+              >
+                Select File
+              </Button>
+              <Input
+                ref={inputRef}
+                type="file"
+                className="hidden"
+                onChange={handleFileChange}
+                accept=".txt"
+              />
+            </>
+          )}
+        </div>
+        <Button
+          className="w-full"
+          onClick={handleProcessFile}
+          disabled={!file || isLoading}
+        >
+          {isLoading ? "Analyzing..." : "Analyze Chat"}
+        </Button>
+      </CardContent>
+    </Card>
   );
 }
