@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useMemo } from "react";
@@ -6,12 +7,13 @@ import { OverviewStats } from "@/components/dashboard/overview-stats";
 import { CategoryChart } from "@/components/dashboard/category-chart";
 import { FlaggedMessagesTable } from "@/components/dashboard/flagged-messages-table";
 import { ReportModal } from "@/components/dashboard/report-modal";
+import { WordCloudChart } from "@/components/dashboard/word-cloud-chart";
 import type {
   AnalysisResult,
   FlaggedMessage,
   CategoryData,
 } from "@/lib/types";
-import { format, differenceInDays } from "date-fns";
+import { format } from "date-fns";
 
 interface DashboardProps {
   analysisResult: AnalysisResult;
@@ -108,6 +110,9 @@ export function Dashboard({ analysisResult, onReset }: DashboardProps) {
             />
           </div>
           <CategoryChart data={categoryData} />
+        </div>
+        <div>
+          <WordCloudChart chatLog={analysisResult.chatLog} />
         </div>
       </div>
       <ReportModal
