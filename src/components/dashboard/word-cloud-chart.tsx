@@ -48,15 +48,29 @@ export function WordCloudChart({ chatLog }: WordCloudChartProps) {
 
     const sortedWords = Object.entries(frequencies)
       .sort(([, a], [, b]) => b - a)
-      .slice(0, 50); // Limit to top 50 words
+      .slice(0, 30); // Limit to top 30 words for better visualization
 
     const maxFreq = sortedWords.length > 0 ? sortedWords[0][1] : 1;
     const minFreq = sortedWords.length > 0 ? sortedWords[sortedWords.length - 1][1] : 1;
 
-    return sortedWords.map(([text, value]) => {
-      // Normalize font size between a min and max
-      const size = 12 + (48 * (value - minFreq)) / Math.max(1, maxFreq - minFreq);
-      return { text, value, size: Math.max(12, size) };
+    return sortedWords.map(([text, value], index) => {
+      const size = 14 + (40 * (value - minFreq)) / Math.max(1, maxFreq - minFreq);
+      
+      const angle = (index / sortedWords.length) * 360;
+      const radius = (1 - (index / sortedWords.length)) * 40;
+      const top = 50 + radius * Math.sin(angle * (Math.PI / 180));
+      const left = 50 + radius * Math.cos(angle * (Math.PI / 180));
+
+      return { 
+        text, 
+        value, 
+        style: { 
+          fontSize: `${Math.max(12, size)}px`,
+          top: `${top}%`,
+          left: `${left}%`,
+          transform: `translate(-50%, -50%) rotate(${Math.random() * 90 - 45}deg)`,
+         }
+      };
     });
   }, [chatLog]);
 
@@ -69,20 +83,22 @@ export function WordCloudChart({ chatLog }: WordCloudChartProps) {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="flex h-[250px] w-full flex-wrap items-center justify-center gap-4 overflow-hidden rounded-lg border bg-background p-4">
+        <div className="relative h-[300px] w-full overflow-hidden rounded-lg border bg-background p-4">
           {wordFrequencies.length > 0 ? (
             wordFrequencies.map((word) => (
               <span
                 key={word.text}
-                className="cursor-default"
-                style={{ fontSize: `${word.size}px`, lineHeight: 1 }}
+                className="absolute cursor-default transition-all duration-300"
+                style={word.style}
                 title={`Count: ${word.value}`}
               >
                 {word.text}
               </span>
             ))
           ) : (
-            <p className="text-muted-foreground">No data for word cloud.</p>
+            <div className="flex h-full w-full items-center justify-center">
+              <p className="text-muted-foreground">No data for word cloud.</p>
+            </div>
           )}
         </div>
       </CardContent>
