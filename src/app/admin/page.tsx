@@ -1,5 +1,7 @@
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
-import { UserCog, Network, LayoutDashboard, BrainCircuit } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { UserCog, Network, LayoutDashboard, BrainCircuit, ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 export default function AdminPage() {
   return (
@@ -18,12 +20,14 @@ export default function AdminPage() {
             <CardDescription>
               Review flagged content, see analytics, and manage approvals for forensic reports.
             </CardDescription>
-             <p className="text-sm text-muted-foreground pt-4">
-              This section is under construction.
-            </p>
+            <Link href="/analyst">
+              <Button variant="outline" className="mt-4">
+                View Analytics <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </Link>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="opacity-50">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-lg font-semibold">Monitor Crime Networks</CardTitle>
             <Network className="h-6 w-6 text-primary" />
@@ -33,11 +37,11 @@ export default function AdminPage() {
               Visualize connections and networks from analyzed chat data to identify patterns.
             </CardDescription>
              <p className="text-sm text-muted-foreground pt-4">
-              This section is under construction.
+              This feature is planned for future implementation.
             </p>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="opacity-50">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-lg font-semibold">Adaptive Learning</CardTitle>
             <BrainCircuit className="h-6 w-6 text-primary" />
@@ -47,7 +51,7 @@ export default function AdminPage() {
               Provide feedback on AI analysis to improve model accuracy and adapt to new threats.
             </CardDescription>
             <p className="text-sm text-muted-foreground pt-4">
-              This section is under construction.
+              This feature is planned for future implementation.
             </p>
           </CardContent>
         </Card>
