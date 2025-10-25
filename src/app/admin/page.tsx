@@ -1,3 +1,4 @@
+
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { UserCog, Network, LayoutDashboard, BrainCircuit, ArrowRight } from "lucide-react";
@@ -43,7 +44,7 @@ export default function AdminPage() {
             </Link>
           </CardContent>
         </Card>
-        <Card className="opacity-50">
+        <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-lg font-semibold">Adaptive Learning</CardTitle>
             <BrainCircuit className="h-6 w-6 text-primary" />
@@ -52,9 +53,11 @@ export default function AdminPage() {
             <CardDescription>
               Provide feedback on AI analysis to improve model accuracy and adapt to new threats.
             </CardDescription>
-            <p className="text-sm text-muted-foreground pt-4">
-              This feature is planned for future implementation.
-            </p>
+            <Link href="/admin/feedback">
+              <Button variant="outline" className="mt-4">
+                Provide Feedback <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </Link>
           </CardContent>
         </Card>
       </div>

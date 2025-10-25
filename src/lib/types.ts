@@ -1,3 +1,4 @@
+
 export type ChatMessage = {
   id: number;
   timestamp: Date;
@@ -30,3 +31,11 @@ export type CategoryData = {
   value: number;
   fill: string;
 }[];
+
+export type FeedbackMessage = {
+  id: string;
+  message: string;
+  originalCategory: FlaggedMessageCategory;
+  predictedCategory: FlaggedMessageCategory;
+  isCorrect: boolean;
+};
