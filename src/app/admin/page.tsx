@@ -27,7 +27,7 @@ export default function AdminPage() {
             </Link>
           </CardContent>
         </Card>
-        <Card className="opacity-50">
+        <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-lg font-semibold">Monitor Crime Networks</CardTitle>
             <Network className="h-6 w-6 text-primary" />
@@ -36,9 +36,11 @@ export default function AdminPage() {
             <CardDescription>
               Visualize connections and networks from analyzed chat data to identify patterns.
             </CardDescription>
-             <p className="text-sm text-muted-foreground pt-4">
-              This feature is planned for future implementation.
-            </p>
+            <Link href="/admin/network">
+               <Button variant="outline" className="mt-4">
+                View Network <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </Link>
           </CardContent>
         </Card>
         <Card className="opacity-50">
